@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Semáforo</title>
+  <style>
+
+    .semaforo {
+      width: 100px;
+      height: 100px;
+      transition: background-color 0.3s;
+    }
+
+    .rojo {
+      background-color: red;
+    }
+
+    .amarillo {
+      background-color: yellow;
+    }
+
+    .verde {
+      background-color: green;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div id="luz" class="semaforo rojo"></div>
+  <div id="estado">Alto</div>
+  <button onclick="cambiarSemaforo()">Siguiente</button>
+
+  <script>
+    const estados = [
+      { clase: 'rojo', texto: 'Alto' },
+      { clase: 'amarillo', texto: 'Precaución' },
+      { clase: 'verde', texto: 'Avanza' }
+    ];
+
+    let indice = 0;
+
+    function cambiarSemaforo() {
+      indice = (indice + 1) % estados.length;
+      const luz = document.getElementById('luz');
+      const estado = document.getElementById('estado');
+      luz.className = 'semaforo ' + estados[indice].clase;
+      estado.textContent = estados[indice].texto;
+    }
+  </script>
+
+</body>
+</html>
